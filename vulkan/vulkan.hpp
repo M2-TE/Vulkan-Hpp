@@ -39,7 +39,7 @@
 #  endif
 #endif
 
-VULKAN_HPP_STATIC_ASSERT( VK_HEADER_VERSION == 365, "Wrong VK_HEADER_VERSION!" );
+VULKAN_HPP_STATIC_ASSERT( VK_HEADER_VERSION == 370, "Wrong VK_HEADER_VERSION!" );
 
 VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 {
@@ -1254,6 +1254,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkCmdClearColorImage )
     DECLARE_IS_DISPATCHED( vkCmdClearDepthStencilImage )
     DECLARE_IS_DISPATCHED( vkCmdControlVideoCodingKHR )
+    DECLARE_IS_DISPATCHED( vkCmdConvertCooperativeVectorMatrixEXT )
     DECLARE_IS_DISPATCHED( vkCmdConvertCooperativeVectorMatrixNV )
     DECLARE_IS_DISPATCHED( vkCmdCopyAccelerationStructureKHR )
     DECLARE_IS_DISPATCHED( vkCmdCopyAccelerationStructureNV )
@@ -1517,6 +1518,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkCmdWriteTimestamp2 )
     DECLARE_IS_DISPATCHED( vkCmdWriteTimestamp2KHR )
     DECLARE_IS_DISPATCHED( vkCompileDeferredNV )
+    DECLARE_IS_DISPATCHED( vkConvertCooperativeVectorMatrixEXT )
     DECLARE_IS_DISPATCHED( vkConvertCooperativeVectorMatrixNV )
     DECLARE_IS_DISPATCHED( vkCopyAccelerationStructureKHR )
     DECLARE_IS_DISPATCHED( vkCopyAccelerationStructureToMemoryKHR )
@@ -1708,6 +1710,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkGetCalibratedTimestampsKHR )
     DECLARE_IS_DISPATCHED( vkGetCalibratedTimestampsEXT )
     DECLARE_IS_DISPATCHED( vkGetClusterAccelerationStructureBuildSizesNV )
+    DECLARE_IS_DISPATCHED( vkGetCommandBufferInternalHandleNV )
     DECLARE_IS_DISPATCHED( vkGetCommandPoolMemoryConsumption )
     DECLARE_IS_DISPATCHED( vkGetCudaModuleCacheNV )
     DECLARE_IS_DISPATCHED( vkGetDataGraphPipelineAvailablePropertiesARM )
@@ -1741,6 +1744,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkGetDeviceImageSparseMemoryRequirementsKHR )
     DECLARE_IS_DISPATCHED( vkGetDeviceImageSubresourceLayout )
     DECLARE_IS_DISPATCHED( vkGetDeviceImageSubresourceLayoutKHR )
+    DECLARE_IS_DISPATCHED( vkGetDeviceInternalHandleNV )
     DECLARE_IS_DISPATCHED( vkGetDeviceMemoryCommitment )
     DECLARE_IS_DISPATCHED( vkGetDeviceMemoryOpaqueCaptureAddress )
     DECLARE_IS_DISPATCHED( vkGetDeviceMemoryOpaqueCaptureAddressKHR )
@@ -1820,6 +1824,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceCooperativeMatrixProperties2EXT )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceCooperativeMatrixPropertiesNV )
+    DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceCooperativeVectorPropertiesEXT )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceCooperativeVectorPropertiesNV )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceDescriptorSizeEXT )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceDirectFBPresentationSupportEXT )
@@ -1846,6 +1851,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceImageFormatProperties )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceImageFormatProperties2 )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceImageFormatProperties2KHR )
+    DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceInternalHandleNV )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceMemoryProperties )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceMemoryProperties2 )
     DECLARE_IS_DISPATCHED( vkGetPhysicalDeviceMemoryProperties2KHR )
@@ -1903,6 +1909,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DECLARE_IS_DISPATCHED( vkGetQueryPoolResults )
     DECLARE_IS_DISPATCHED( vkGetQueueCheckpointData2NV )
     DECLARE_IS_DISPATCHED( vkGetQueueCheckpointDataNV )
+    DECLARE_IS_DISPATCHED( vkGetQueueInternalHandleNV )
     DECLARE_IS_DISPATCHED( vkGetRandROutputDisplayEXT )
     DECLARE_IS_DISPATCHED( vkGetRayTracingCaptureReplayShaderGroupHandlesKHR )
     DECLARE_IS_DISPATCHED( vkGetRayTracingShaderGroupHandlesKHR )
@@ -7726,22 +7733,22 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       //=== VK_NV_cooperative_vector ===
 
-      VULKAN_HPP_INLINE VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV( VkPhysicalDevice                  physicalDevice,
-                                                                                   uint32_t *                        pPropertyCount,
-                                                                                   VkCooperativeVectorPropertiesNV * pProperties ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV( VkPhysicalDevice                   physicalDevice,
+                                                                                   uint32_t *                         pPropertyCount,
+                                                                                   VkCooperativeVectorPropertiesEXT * pProperties ) const VULKAN_HPP_NOEXCEPT
       {
         return ::vkGetPhysicalDeviceCooperativeVectorPropertiesNV( physicalDevice, pPropertyCount, pProperties );
       }
 
-      VULKAN_HPP_INLINE VkResult vkConvertCooperativeVectorMatrixNV( VkDevice                                       device,
-                                                                     VkConvertCooperativeVectorMatrixInfoNV const * pInfo ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE VkResult vkConvertCooperativeVectorMatrixNV( VkDevice                                        device,
+                                                                     VkConvertCooperativeVectorMatrixInfoEXT const * pInfo ) const VULKAN_HPP_NOEXCEPT
       {
         return ::vkConvertCooperativeVectorMatrixNV( device, pInfo );
       }
 
-      VULKAN_HPP_INLINE void vkCmdConvertCooperativeVectorMatrixNV( VkCommandBuffer                                commandBuffer,
-                                                                    uint32_t                                       infoCount,
-                                                                    VkConvertCooperativeVectorMatrixInfoNV const * pInfos ) const VULKAN_HPP_NOEXCEPT
+      VULKAN_HPP_INLINE void vkCmdConvertCooperativeVectorMatrixNV( VkCommandBuffer                                 commandBuffer,
+                                                                    uint32_t                                        infoCount,
+                                                                    VkConvertCooperativeVectorMatrixInfoEXT const * pInfos ) const VULKAN_HPP_NOEXCEPT
       {
         return ::vkCmdConvertCooperativeVectorMatrixNV( commandBuffer, infoCount, pInfos );
       }
@@ -8334,11 +8341,55 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       }
 #    endif /*VK_USE_PLATFORM_UBM_SEC*/
 
+      //=== VK_NV_internal_handle ===
+
+      VULKAN_HPP_INLINE void vkGetPhysicalDeviceInternalHandleNV( VkPhysicalDevice physicalDevice, VkInternalHandleNV * pHandle ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkGetPhysicalDeviceInternalHandleNV( physicalDevice, pHandle );
+      }
+
+      VULKAN_HPP_INLINE void vkGetDeviceInternalHandleNV( VkDevice device, VkInternalHandleNV * pHandle ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkGetDeviceInternalHandleNV( device, pHandle );
+      }
+
+      VULKAN_HPP_INLINE void vkGetQueueInternalHandleNV( VkQueue queue, VkInternalHandleNV * pHandle ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkGetQueueInternalHandleNV( queue, pHandle );
+      }
+
+      VULKAN_HPP_INLINE void vkGetCommandBufferInternalHandleNV( VkCommandBuffer commandBuffer, VkInternalHandleNV * pHandle ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkGetCommandBufferInternalHandleNV( commandBuffer, pHandle );
+      }
+
       //=== VK_EXT_primitive_restart_index ===
 
       VULKAN_HPP_INLINE void vkCmdSetPrimitiveRestartIndexEXT( VkCommandBuffer commandBuffer, uint32_t primitiveRestartIndex ) const VULKAN_HPP_NOEXCEPT
       {
         return ::vkCmdSetPrimitiveRestartIndexEXT( commandBuffer, primitiveRestartIndex );
+      }
+
+      //=== VK_EXT_cooperative_vector ===
+
+      VULKAN_HPP_INLINE VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesEXT( VkPhysicalDevice                   physicalDevice,
+                                                                                    uint32_t *                         pPropertyCount,
+                                                                                    VkCooperativeVectorPropertiesEXT * pProperties ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkGetPhysicalDeviceCooperativeVectorPropertiesEXT( physicalDevice, pPropertyCount, pProperties );
+      }
+
+      VULKAN_HPP_INLINE VkResult vkConvertCooperativeVectorMatrixEXT( VkDevice                                        device,
+                                                                      VkConvertCooperativeVectorMatrixInfoEXT const * pInfo ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkConvertCooperativeVectorMatrixEXT( device, pInfo );
+      }
+
+      VULKAN_HPP_INLINE void vkCmdConvertCooperativeVectorMatrixEXT( VkCommandBuffer                                 commandBuffer,
+                                                                     uint32_t                                        infoCount,
+                                                                     VkConvertCooperativeVectorMatrixInfoEXT const * pInfos ) const VULKAN_HPP_NOEXCEPT
+      {
+        return ::vkCmdConvertCooperativeVectorMatrixEXT( commandBuffer, infoCount, pInfos );
       }
 #  endif /*VK_ONLY_EXPORTED_PROTOTYPES*/
     };
@@ -10152,12 +10203,6 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTShaderViewportIndexLayerSpecVersion   = VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTShaderViewportIndexLayerExtensionName = VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME;
 
-#if defined( VK_ENABLE_BETA_EXTENSIONS )
-  //=== VK_KHR_portability_subset ===
-  VULKAN_HPP_CONSTEXPR_INLINE auto KHRPortabilitySubsetSpecVersion   = VK_KHR_PORTABILITY_SUBSET_SPEC_VERSION;
-  VULKAN_HPP_CONSTEXPR_INLINE auto KHRPortabilitySubsetExtensionName = VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME;
-#endif /*VK_ENABLE_BETA_EXTENSIONS*/
-
   //=== VK_NV_shading_rate_image ===
   VULKAN_HPP_CONSTEXPR_INLINE auto NVShadingRateImageSpecVersion   = VK_NV_SHADING_RATE_IMAGE_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto NVShadingRateImageExtensionName = VK_NV_SHADING_RATE_IMAGE_EXTENSION_NAME;
@@ -11502,6 +11547,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto NVComputeOccupancyPrioritySpecVersion   = VK_NV_COMPUTE_OCCUPANCY_PRIORITY_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto NVComputeOccupancyPriorityExtensionName = VK_NV_COMPUTE_OCCUPANCY_PRIORITY_EXTENSION_NAME;
 
+#if defined( VK_ENABLE_BETA_EXTENSIONS )
+  //=== VK_AMDX_multi_level_acceleration_structure ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto AMDXMultiLevelAccelerationStructureSpecVersion   = VK_AMDX_MULTI_LEVEL_ACCELERATION_STRUCTURE_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto AMDXMultiLevelAccelerationStructureExtensionName = VK_AMDX_MULTI_LEVEL_ACCELERATION_STRUCTURE_EXTENSION_NAME;
+#endif /*VK_ENABLE_BETA_EXTENSIONS*/
+
   //=== VK_KHR_pipeline_library_group_handles ===
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRPipelineLibraryGroupHandlesSpecVersion   = VK_KHR_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRPipelineLibraryGroupHandlesExtensionName = VK_KHR_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME;
@@ -11523,6 +11574,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto SECUbmSurfaceSpecVersion   = VK_SEC_UBM_SURFACE_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto SECUbmSurfaceExtensionName = VK_SEC_UBM_SURFACE_EXTENSION_NAME;
 #endif /*VK_USE_PLATFORM_UBM_SEC*/
+
+  //=== VK_NV_internal_handle ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVInternalHandleSpecVersion   = VK_NV_INTERNAL_HANDLE_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVInternalHandleExtensionName = VK_NV_INTERNAL_HANDLE_EXTENSION_NAME;
 
   //=== VK_KHR_extended_flags ===
   VULKAN_HPP_CONSTEXPR_INLINE auto KHRExtendedFlagsSpecVersion   = VK_KHR_EXTENDED_FLAGS_SPEC_VERSION;
@@ -11548,9 +11603,21 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto ARMDataGraphNeuralAcceleratorStatisticsSpecVersion   = VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto ARMDataGraphNeuralAcceleratorStatisticsExtensionName = VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_EXTENSION_NAME;
 
+  //=== VK_EXT_external_semaphore_drm_syncobj ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTExternalSemaphoreDrmSyncobjSpecVersion   = VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTExternalSemaphoreDrmSyncobjExtensionName = VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION_NAME;
+
   //=== VK_EXT_primitive_restart_index ===
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTPrimitiveRestartIndexSpecVersion   = VK_EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTPrimitiveRestartIndexExtensionName = VK_EXT_PRIMITIVE_RESTART_INDEX_EXTENSION_NAME;
+
+  //=== VK_EXT_vertex_address_binding_unrestricted ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTVertexAddressBindingUnrestrictedSpecVersion   = VK_EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTVertexAddressBindingUnrestrictedExtensionName = VK_EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_EXTENSION_NAME;
+
+  //=== VK_KHR_maintenance12 ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto KHRMaintenance12SpecVersion   = VK_KHR_MAINTENANCE_12_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto KHRMaintenance12ExtensionName = VK_KHR_MAINTENANCE_12_EXTENSION_NAME;
 
   //=== VK_EXT_image_tiling_control ===
   VULKAN_HPP_CONSTEXPR_INLINE auto EXTImageTilingControlSpecVersion   = VK_EXT_IMAGE_TILING_CONTROL_SPEC_VERSION;
@@ -11559,6 +11626,14 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   //=== VK_NV_cooperative_matrix_decode_vector ===
   VULKAN_HPP_CONSTEXPR_INLINE auto NVCooperativeMatrixDecodeVectorSpecVersion   = VK_NV_COOPERATIVE_MATRIX_DECODE_VECTOR_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto NVCooperativeMatrixDecodeVectorExtensionName = VK_NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME;
+
+  //=== VK_EXT_cooperative_vector ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTCooperativeVectorSpecVersion   = VK_EXT_COOPERATIVE_VECTOR_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTCooperativeVectorExtensionName = VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME;
+
+  //=== VK_EXT_shader_early_and_late_fragment_tests ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTShaderEarlyAndLateFragmentTestsSpecVersion   = VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto EXTShaderEarlyAndLateFragmentTestsExtensionName = VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME;
 
   //=== VK_NV_private_data_base_handle ===
   VULKAN_HPP_CONSTEXPR_INLINE auto NVPrivateDataBaseHandleSpecVersion   = VK_NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION;
@@ -11572,6 +11647,14 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_CONSTEXPR_INLINE auto VALVEBufferDeviceAddressAllocationAlignmentSpecVersion = VK_VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_SPEC_VERSION;
   VULKAN_HPP_CONSTEXPR_INLINE auto VALVEBufferDeviceAddressAllocationAlignmentExtensionName =
     VK_VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_EXTENSION_NAME;
+
+  //=== VK_NV_ycbcr_image_mipmaps ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVYcbcrImageMipmapsSpecVersion   = VK_NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto NVYcbcrImageMipmapsExtensionName = VK_NV_YCBCR_IMAGE_MIPMAPS_EXTENSION_NAME;
+
+  //=== VK_GOOGLE_hdr_smpte_st_209450_metadata ===
+  VULKAN_HPP_CONSTEXPR_INLINE auto GOOGLEHdrSmpteSt209450MetadataSpecVersion   = VK_GOOGLE_HDR_SMPTE_ST_209450_METADATA_SPEC_VERSION;
+  VULKAN_HPP_CONSTEXPR_INLINE auto GOOGLEHdrSmpteSt209450MetadataExtensionName = VK_GOOGLE_HDR_SMPTE_ST_209450_METADATA_EXTENSION_NAME;
 
   //===================================
   //=== STRUCT forward declarations ===
@@ -12629,12 +12712,6 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct ValidationCacheCreateInfoEXT;
   struct ShaderModuleValidationCacheCreateInfoEXT;
 
-#if defined( VK_ENABLE_BETA_EXTENSIONS )
-  //=== VK_KHR_portability_subset ===
-  struct PhysicalDevicePortabilitySubsetFeaturesKHR;
-  struct PhysicalDevicePortabilitySubsetPropertiesKHR;
-#endif /*VK_ENABLE_BETA_EXTENSIONS*/
-
   //=== VK_NV_shading_rate_image ===
   struct ShadingRatePaletteNV;
   struct PipelineViewportShadingRateImageStateCreateInfoNV;
@@ -13493,10 +13570,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct PhysicalDeviceRayTracingInvocationReorderFeaturesNV;
 
   //=== VK_NV_cooperative_vector ===
-  struct PhysicalDeviceCooperativeVectorPropertiesNV;
   struct PhysicalDeviceCooperativeVectorFeaturesNV;
-  struct CooperativeVectorPropertiesNV;
-  struct ConvertCooperativeVectorMatrixInfoNV;
 
   //=== VK_NV_extended_sparse_address_space ===
   struct PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV;
@@ -13997,6 +14071,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct ComputeOccupancyPriorityParametersNV;
   struct PhysicalDeviceComputeOccupancyPriorityFeaturesNV;
 
+#if defined( VK_ENABLE_BETA_EXTENSIONS )
+  //=== VK_AMDX_multi_level_acceleration_structure ===
+  struct PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX;
+#endif /*VK_ENABLE_BETA_EXTENSIONS*/
+
   //=== VK_KHR_pipeline_library_group_handles ===
   struct PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR;
   using PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT = PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR;
@@ -14045,8 +14124,18 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct DataGraphPipelineNeuralStatisticsCreateInfoARM;
   struct DataGraphPipelineSessionNeuralStatisticsCreateInfoARM;
 
+  //=== VK_EXT_external_semaphore_drm_syncobj ===
+  struct PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT;
+
   //=== VK_EXT_primitive_restart_index ===
   struct PhysicalDevicePrimitiveRestartIndexFeaturesEXT;
+
+  //=== VK_EXT_vertex_address_binding_unrestricted ===
+  struct PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT;
+
+  //=== VK_KHR_maintenance12 ===
+  struct PhysicalDeviceMaintenance12FeaturesKHR;
+  struct PhysicalDeviceMaintenance12PropertiesKHR;
 
   //=== VK_EXT_image_tiling_control ===
   struct PhysicalDeviceImageTilingControlFeaturesEXT;
@@ -14054,6 +14143,18 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_NV_cooperative_matrix_decode_vector ===
   struct PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV;
+
+  //=== VK_EXT_cooperative_vector ===
+  struct PhysicalDeviceCooperativeVectorPropertiesEXT;
+  using PhysicalDeviceCooperativeVectorPropertiesNV = PhysicalDeviceCooperativeVectorPropertiesEXT;
+  struct PhysicalDeviceCooperativeVectorFeaturesEXT;
+  struct CooperativeVectorPropertiesEXT;
+  using CooperativeVectorPropertiesNV = CooperativeVectorPropertiesEXT;
+  struct ConvertCooperativeVectorMatrixInfoEXT;
+  using ConvertCooperativeVectorMatrixInfoNV = ConvertCooperativeVectorMatrixInfoEXT;
+
+  //=== VK_EXT_shader_early_and_late_fragment_tests ===
+  struct PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT;
 
   //=== VK_NV_private_data_base_handle ===
   struct PhysicalDevicePrivateDataBaseHandleFeaturesNV;
@@ -14065,6 +14166,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE;
   struct PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE;
   struct BufferDeviceAddressAlignmentAllocateInfoVALVE;
+
+  //=== VK_NV_ycbcr_image_mipmaps ===
+  struct PhysicalDeviceYcbcrImageMipmapsFeaturesNV;
+  struct YcbcrImageMipmapsImageFormatPropertiesNV;
+
+  //=== VK_GOOGLE_hdr_smpte_st_209450_metadata ===
+  struct PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE;
+  struct HdrSmpteSt209450GOOGLE;
+  struct SurfaceCapabilitiesHdrSmpteSt209450GOOGLE;
 
   //===================================
   //=== HANDLE forward declarations ===
@@ -17981,36 +18091,6 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       value = true
     };
   };
-
-#  if defined( VK_ENABLE_BETA_EXTENSIONS )
-  //=== VK_KHR_portability_subset ===
-  template <>
-  struct StructExtends<PhysicalDevicePortabilitySubsetFeaturesKHR, PhysicalDeviceFeatures2>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-
-  template <>
-  struct StructExtends<PhysicalDevicePortabilitySubsetFeaturesKHR, DeviceCreateInfo>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-
-  template <>
-  struct StructExtends<PhysicalDevicePortabilitySubsetPropertiesKHR, PhysicalDeviceProperties2>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-#  endif /*VK_ENABLE_BETA_EXTENSIONS*/
 
   //=== VK_NV_shading_rate_image ===
   template <>
@@ -22717,15 +22797,6 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_NV_cooperative_vector ===
   template <>
-  struct StructExtends<PhysicalDeviceCooperativeVectorPropertiesNV, PhysicalDeviceProperties2>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-
-  template <>
   struct StructExtends<PhysicalDeviceCooperativeVectorFeaturesNV, PhysicalDeviceFeatures2>
   {
     enum
@@ -25502,6 +25573,27 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
+#  if defined( VK_ENABLE_BETA_EXTENSIONS )
+  //=== VK_AMDX_multi_level_acceleration_structure ===
+  template <>
+  struct StructExtends<PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+#  endif /*VK_ENABLE_BETA_EXTENSIONS*/
+
   //=== VK_KHR_pipeline_library_group_handles ===
   template <>
   struct StructExtends<PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR, PhysicalDeviceFeatures2>
@@ -25881,6 +25973,25 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     };
   };
 
+  //=== VK_EXT_external_semaphore_drm_syncobj ===
+  template <>
+  struct StructExtends<PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
   //=== VK_EXT_primitive_restart_index ===
   template <>
   struct StructExtends<PhysicalDevicePrimitiveRestartIndexFeaturesEXT, PhysicalDeviceFeatures2>
@@ -25893,6 +26004,53 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   template <>
   struct StructExtends<PhysicalDevicePrimitiveRestartIndexFeaturesEXT, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  //=== VK_EXT_vertex_address_binding_unrestricted ===
+  template <>
+  struct StructExtends<PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  //=== VK_KHR_maintenance12 ===
+  template <>
+  struct StructExtends<PhysicalDeviceMaintenance12FeaturesKHR, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceMaintenance12FeaturesKHR, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceMaintenance12PropertiesKHR, PhysicalDeviceProperties2>
   {
     enum
     {
@@ -25940,6 +26098,53 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   template <>
   struct StructExtends<PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  //=== VK_EXT_cooperative_vector ===
+  template <>
+  struct StructExtends<PhysicalDeviceCooperativeVectorPropertiesEXT, PhysicalDeviceProperties2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceCooperativeVectorFeaturesEXT, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceCooperativeVectorFeaturesEXT, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  //=== VK_EXT_shader_early_and_late_fragment_tests ===
+  template <>
+  struct StructExtends<PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT, DeviceCreateInfo>
   {
     enum
     {
@@ -26015,6 +26220,71 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   template <>
   struct StructExtends<BufferDeviceAddressAlignmentAllocateInfoVALVE, MemoryAllocateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  //=== VK_NV_ycbcr_image_mipmaps ===
+  template <>
+  struct StructExtends<PhysicalDeviceYcbcrImageMipmapsFeaturesNV, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceYcbcrImageMipmapsFeaturesNV, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<YcbcrImageMipmapsImageFormatPropertiesNV, ImageFormatProperties2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  //=== VK_GOOGLE_hdr_smpte_st_209450_metadata ===
+  template <>
+  struct StructExtends<PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE, PhysicalDeviceFeatures2>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE, DeviceCreateInfo>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<HdrSmpteSt209450GOOGLE, HdrMetadataEXT>
+  {
+    enum
+    {
+      value = true
+    };
+  };
+
+  template <>
+  struct StructExtends<SurfaceCapabilitiesHdrSmpteSt209450GOOGLE, SurfaceCapabilities2KHR>
   {
     enum
     {
@@ -27545,8 +27815,19 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       PFN_dummy vkGetPhysicalDeviceUbmPresentationSupportSEC_placeholder = 0;
 #endif /*VK_USE_PLATFORM_UBM_SEC*/
 
+      //=== VK_NV_internal_handle ===
+      PFN_vkGetPhysicalDeviceInternalHandleNV vkGetPhysicalDeviceInternalHandleNV = 0;
+      PFN_vkGetDeviceInternalHandleNV         vkGetDeviceInternalHandleNV         = 0;
+      PFN_vkGetQueueInternalHandleNV          vkGetQueueInternalHandleNV          = 0;
+      PFN_vkGetCommandBufferInternalHandleNV  vkGetCommandBufferInternalHandleNV  = 0;
+
       //=== VK_EXT_primitive_restart_index ===
       PFN_vkCmdSetPrimitiveRestartIndexEXT vkCmdSetPrimitiveRestartIndexEXT = 0;
+
+      //=== VK_EXT_cooperative_vector ===
+      PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = 0;
+      PFN_vkConvertCooperativeVectorMatrixEXT               vkConvertCooperativeVectorMatrixEXT               = 0;
+      PFN_vkCmdConvertCooperativeVectorMatrixEXT            vkCmdConvertCooperativeVectorMatrixEXT            = 0;
 
     public:
       DispatchLoaderDynamic() VULKAN_HPP_NOEXCEPT                                    = default;
@@ -29122,9 +29403,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         //=== VK_NV_cooperative_vector ===
         vkGetPhysicalDeviceCooperativeVectorPropertiesNV =
           PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesNV" ) );
+        if ( !vkGetPhysicalDeviceCooperativeVectorPropertiesEXT )
+          vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
         vkConvertCooperativeVectorMatrixNV = PFN_vkConvertCooperativeVectorMatrixNV( vkGetInstanceProcAddr( instance, "vkConvertCooperativeVectorMatrixNV" ) );
+        if ( !vkConvertCooperativeVectorMatrixEXT )
+          vkConvertCooperativeVectorMatrixEXT = vkConvertCooperativeVectorMatrixNV;
         vkCmdConvertCooperativeVectorMatrixNV =
           PFN_vkCmdConvertCooperativeVectorMatrixNV( vkGetInstanceProcAddr( instance, "vkCmdConvertCooperativeVectorMatrixNV" ) );
+        if ( !vkCmdConvertCooperativeVectorMatrixEXT )
+          vkCmdConvertCooperativeVectorMatrixEXT = vkCmdConvertCooperativeVectorMatrixNV;
 
         //=== VK_NV_low_latency2 ===
         vkSetLatencySleepModeNV  = PFN_vkSetLatencySleepModeNV( vkGetInstanceProcAddr( instance, "vkSetLatencySleepModeNV" ) );
@@ -29310,8 +29597,23 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
           PFN_vkGetPhysicalDeviceUbmPresentationSupportSEC( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceUbmPresentationSupportSEC" ) );
 #endif /*VK_USE_PLATFORM_UBM_SEC*/
 
+        //=== VK_NV_internal_handle ===
+        vkGetPhysicalDeviceInternalHandleNV =
+          PFN_vkGetPhysicalDeviceInternalHandleNV( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceInternalHandleNV" ) );
+        vkGetDeviceInternalHandleNV        = PFN_vkGetDeviceInternalHandleNV( vkGetInstanceProcAddr( instance, "vkGetDeviceInternalHandleNV" ) );
+        vkGetQueueInternalHandleNV         = PFN_vkGetQueueInternalHandleNV( vkGetInstanceProcAddr( instance, "vkGetQueueInternalHandleNV" ) );
+        vkGetCommandBufferInternalHandleNV = PFN_vkGetCommandBufferInternalHandleNV( vkGetInstanceProcAddr( instance, "vkGetCommandBufferInternalHandleNV" ) );
+
         //=== VK_EXT_primitive_restart_index ===
         vkCmdSetPrimitiveRestartIndexEXT = PFN_vkCmdSetPrimitiveRestartIndexEXT( vkGetInstanceProcAddr( instance, "vkCmdSetPrimitiveRestartIndexEXT" ) );
+
+        //=== VK_EXT_cooperative_vector ===
+        vkGetPhysicalDeviceCooperativeVectorPropertiesEXT =
+          PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT" ) );
+        vkConvertCooperativeVectorMatrixEXT =
+          PFN_vkConvertCooperativeVectorMatrixEXT( vkGetInstanceProcAddr( instance, "vkConvertCooperativeVectorMatrixEXT" ) );
+        vkCmdConvertCooperativeVectorMatrixEXT =
+          PFN_vkCmdConvertCooperativeVectorMatrixEXT( vkGetInstanceProcAddr( instance, "vkCmdConvertCooperativeVectorMatrixEXT" ) );
       }
 
       void init( Device deviceCpp ) VULKAN_HPP_NOEXCEPT
@@ -30512,8 +30814,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
         //=== VK_NV_cooperative_vector ===
         vkConvertCooperativeVectorMatrixNV = PFN_vkConvertCooperativeVectorMatrixNV( vkGetDeviceProcAddr( device, "vkConvertCooperativeVectorMatrixNV" ) );
+        if ( !vkConvertCooperativeVectorMatrixEXT )
+          vkConvertCooperativeVectorMatrixEXT = vkConvertCooperativeVectorMatrixNV;
         vkCmdConvertCooperativeVectorMatrixNV =
           PFN_vkCmdConvertCooperativeVectorMatrixNV( vkGetDeviceProcAddr( device, "vkCmdConvertCooperativeVectorMatrixNV" ) );
+        if ( !vkCmdConvertCooperativeVectorMatrixEXT )
+          vkCmdConvertCooperativeVectorMatrixEXT = vkCmdConvertCooperativeVectorMatrixNV;
 
         //=== VK_NV_low_latency2 ===
         vkSetLatencySleepModeNV  = PFN_vkSetLatencySleepModeNV( vkGetDeviceProcAddr( device, "vkSetLatencySleepModeNV" ) );
@@ -30649,8 +30955,18 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         //=== VK_NV_compute_occupancy_priority ===
         vkCmdSetComputeOccupancyPriorityNV = PFN_vkCmdSetComputeOccupancyPriorityNV( vkGetDeviceProcAddr( device, "vkCmdSetComputeOccupancyPriorityNV" ) );
 
+        //=== VK_NV_internal_handle ===
+        vkGetDeviceInternalHandleNV        = PFN_vkGetDeviceInternalHandleNV( vkGetDeviceProcAddr( device, "vkGetDeviceInternalHandleNV" ) );
+        vkGetQueueInternalHandleNV         = PFN_vkGetQueueInternalHandleNV( vkGetDeviceProcAddr( device, "vkGetQueueInternalHandleNV" ) );
+        vkGetCommandBufferInternalHandleNV = PFN_vkGetCommandBufferInternalHandleNV( vkGetDeviceProcAddr( device, "vkGetCommandBufferInternalHandleNV" ) );
+
         //=== VK_EXT_primitive_restart_index ===
         vkCmdSetPrimitiveRestartIndexEXT = PFN_vkCmdSetPrimitiveRestartIndexEXT( vkGetDeviceProcAddr( device, "vkCmdSetPrimitiveRestartIndexEXT" ) );
+
+        //=== VK_EXT_cooperative_vector ===
+        vkConvertCooperativeVectorMatrixEXT = PFN_vkConvertCooperativeVectorMatrixEXT( vkGetDeviceProcAddr( device, "vkConvertCooperativeVectorMatrixEXT" ) );
+        vkCmdConvertCooperativeVectorMatrixEXT =
+          PFN_vkCmdConvertCooperativeVectorMatrixEXT( vkGetDeviceProcAddr( device, "vkCmdConvertCooperativeVectorMatrixEXT" ) );
       }
 
       template <typename DynamicLoader>
